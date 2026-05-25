@@ -1,4 +1,3 @@
-// js/stok-app.js
 new Vue({
   el: '#app',
   data: {
@@ -13,7 +12,7 @@ new Vue({
     filters: { upbjj: '', kategori: '', reorderOnly: false },
     sortKey: 'judul',
     editedIndex: null,
-    // Di sini sudah ditambahkan properti tanggalKirim agar Vue bisa membaca inputnya
+    
     form: { kode: '', judul: '', kategori: '', upbjj: '', harga: '', qty: '', safety: '', lokasiRak: '', tanggalKirim: '' },
     errors: {}
   },
@@ -29,14 +28,13 @@ new Vue({
     }
   },
   computed: {
-    // Seluruh proses filtering & sorting diselesaikan di Computed Property agar tidak memicu recompute konstan
     filteredAndSortedStok() {
       let result = [...this.stok];
 
       if (this.filters.upbjj) {
         result = result.filter(item => item.upbjj === this.filters.upbjj);
       }
-      // Dependent Filter logic
+      
       if (this.filters.upbjj && this.filters.kategori) {
         result = result.filter(item => item.kategori === this.filters.kategori);
       }
@@ -72,7 +70,7 @@ new Vue({
     tambahBahanAjar() {
       this.errors = {};
       
-      // Validasi input sederhana
+      
       if (!this.form.kode) this.errors.kode = "Kode MK wajib diisi!";
       if (!this.form.judul) this.errors.judul = "Judul Modul wajib diisi!";
       if (!this.form.kategori) this.errors.kategori = "Pilih kategori mata kuliah!";
@@ -83,8 +81,7 @@ new Vue({
 
       if (Object.keys(this.errors).length === 0) {
         
-        // LOGIKA PENANGANAN TANGGAL: 
-        // Jika input tanggal kosong, otomatis mengambil local time hari ini (format YYYY-MM-DD)
+      
         let tanggalFinal = this.form.tanggalKirim;
         if (!tanggalFinal) {
           tanggalFinal = new Date().toISOString().split('T')[0];
@@ -99,12 +96,12 @@ new Vue({
           harga: parseInt(this.form.harga),
           qty: parseInt(this.form.qty),
           safety: parseInt(this.form.safety),
-          // Tanggal kirim tersimpan di sini dan bisa ditampilkan jika diinginkan
+          
           tanggalKirim: tanggalFinal, 
           catatanHTML: "<span>Ditambahkan via Formulir (" + tanggalFinal + ")</span>"
         });
         
-        // Reset formulir kembali bersih semula
+        
         this.form = { kode: '', judul: '', kategori: '', upbjj: '', harga: '', qty: '', safety: '', lokasiRak: '', tanggalKirim: '' };
         alert("Data Bahan Ajar Berhasil Ditambahkan!");
       }

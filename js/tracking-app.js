@@ -1,4 +1,3 @@
-// js/tracking-app.js
 new Vue({
   el: '#app',
   data: {
@@ -15,7 +14,6 @@ new Vue({
       { kode: "PAKET-UT-002", nama: "PAKET IPA Dasar", isi: ["BIOL4201","FISIP4001"], harga: 140000 }
     ],
 
-    // DATA SIMULASI RESI UTAMA BONE (Sesuai Lampiran)
     tracking: {
       "DO2025-0001": {
         nim: "123456789",
@@ -37,14 +35,14 @@ new Vue({
     hasilLacak: null,      
     sudahMencari: false,   
 
-    // State Input Form DO Baru
+
     formDO: {
       nim: '',
       nama: '',
       ekspedisi: '',
       paketKode: '',
       totalHarga: 0,
-      tanggalKirim: '' // State baru penampung input tanggal
+      tanggalKirim: '' 
     },
     errorsDO: {},          
     sequenceNumber: 2      
@@ -111,13 +109,13 @@ new Vue({
         const noDOBaru = this.generateOtoDO;
         const waktuSekarang = new Date().toLocaleString('id-ID');
 
-        // LOGIKA DINAMIS TANGGAL: Jika user isi manual pakai tanggal itu, jika tidak gunakan local time sekarang
+      
         let tanggalFinal = this.formDO.tanggalKirim;
         if (!tanggalFinal) {
           tanggalFinal = new Date().toISOString().split('T')[0]; // Format standard YYYY-MM-DD
         }
 
-        // Simpan ke Object Utama
+
         this.$set(this.tracking, noDOBaru, {
           nim: this.formDO.nim,
           nama: this.formDO.nama,
@@ -135,7 +133,7 @@ new Vue({
 
         this.sequenceNumber += 1;
 
-        // Reset form input ke semula
+       
         this.formDO = { nim: '', nama: '', ekspedisi: '', paketKode: '', totalHarga: 0, tanggalKirim: '' };
       }
     }
